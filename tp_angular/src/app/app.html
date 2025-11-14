@@ -1,0 +1,17 @@
+<!-- SPLASHSCREEN -->
+<app-splash *ngIf="showSplash"></app-splash>
+
+<!-- CONTENU PRINCIPAL DE L’APP -->
+<div *ngIf="!showSplash">
+
+  <nav>
+    <div class="nav-wrapper teal">
+      <a href="#" class="brand-logo center">Pokédex de Pokemon</a>
+    </div>
+  </nav>
+
+  <button (click)="logout()">Logout</button>
+
+  <router-outlet></router-outlet>
+
+</div>

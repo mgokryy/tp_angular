@@ -1,0 +1,79 @@
+<!-- ⭐ SPINNER LORS DU SUBMIT -->
+<app-spinner *ngIf="pokemonsService.loading"></app-spinner>
+
+<!-- ⭐ LE FORMULAIRE S’AFFICHE UNIQUEMENT SI PAS DE LOADING -->
+<form *ngIf="!pokemonsService.loading"
+      (ngSubmit)="onSubmit()"
+      class="container">
+
+  <div class="card-panel">
+
+    <div class="form-group">
+      <label>Nom</label>
+      <input type="text"
+             class="form-control"
+             [(ngModel)]="pokemon.name"
+             name="name"
+             required>
+    </div>
+
+    <div class="form-group">
+      <label>Image (URL)</label>
+      <input type="text"
+             class="form-control"
+             [(ngModel)]="pokemon.picture"
+             name="picture"
+             required>
+    </div>
+
+    <div class="form-group">
+      <label>Points de vie (HP)</label>
+      <input type="number"
+             class="form-control"
+             [(ngModel)]="pokemon.hp"
+             name="hp"
+             required>
+    </div>
+
+    <div class="form-group">
+      <label>Points d'attaque (CP)</label>
+      <input type="number"
+             class="form-control"
+             [(ngModel)]="pokemon.cp"
+             name="cp"
+             required>
+    </div>
+
+    <div class="form-group">
+      <label>Types</label>
+      <p *ngFor="let type of types">
+        <label>
+          <input type="checkbox"
+                 [checked]="hasType(type)"
+                 (change)="selectType($event, type)">
+          <span class="{{ type | pokemonTypeColor }}">{{ type }}</span>
+        </label>
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label>Rareté</label>
+      <p *ngFor="let r of rarityList">
+        <label>
+          <input type="radio"
+                 name="rarity"
+                 [checked]="pokemon.rarity === r"
+                 (change)="pokemon.rarity = r">
+          <span>{{ r }}</span>
+        </label>
+      </p>
+    </div>
+
+    <div class="center">
+      <button class="btn waves-effect waves-light" type="submit">
+        Ajouter le Pokémon
+      </button>
+    </div>
+
+  </div>
+</form>

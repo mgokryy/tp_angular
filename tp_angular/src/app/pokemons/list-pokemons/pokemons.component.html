@@ -1,0 +1,60 @@
+<h1 class="center">Liste des pokémons</h1>
+
+<div class="container">
+
+  <search-pokemon></search-pokemon>
+
+  <!-- ⭐ Filtrage par rareté -->
+  <div class="center" style="margin-bottom: 20px;">
+    <label>Filtrer par rareté :</label>
+    <select [(ngModel)]="selectedRarity" (change)="0">
+      <option value="all">Toutes</option>
+      <option value="*">*</option>
+      <option value="**">**</option>
+      <option value="***">***</option>
+      <option value="****">****</option>
+    </select>
+  </div>
+
+  <app-spinner *ngIf="pokemonService.loading"></app-spinner>
+
+  <div class="row" *ngIf="!pokemonService.loading">
+
+    <div *ngFor="let pokemon of filteredPokemons" class="col s6 m4">
+
+      <div class="card horizontal"
+           pkmnBorderCard
+           [rarityColor]="pokemon.rarity"
+           (click)="selectPokemon(pokemon)">
+
+        <div class="card-image">
+          <img [src]="pokemon.picture">
+        </div>
+
+        <div class="card-stacked">
+          <div class="card-content">
+            <p>{{ pokemon.name }}</p>
+            <p><small>{{ pokemon.created | date:"dd/MM/yy" }}</small></p>
+
+            <span *ngFor="let type of pokemon.types"
+                  class="{{ type | pokemonTypeColor }}">
+              {{ type }}
+            </span>
+
+            <p>Rareté : {{ pokemon.rarity | pokemonRarity }}</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="center" style="margin-bottom: 20px;">
+  <a routerLink="/pokemon/add" class="btn waves-effect waves-light">
+    Ajouter un Pokémon
+  </a>
+</div>
