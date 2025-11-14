@@ -2,7 +2,8 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
 import { AuthService } from './auth/auth.service';
 import { SplashComponent } from './splash/splash.component';
-import { CommonModule } from '@angular/common'; // ✅ IMPORTANT
+import { CommonModule } from '@angular/common'; 
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -10,7 +11,8 @@ import { CommonModule } from '@angular/common'; // ✅ IMPORTANT
   imports: [
     RouterOutlet,
     SplashComponent,
-    CommonModule   // ✅ AJOUT OBLIGATOIRE
+    CommonModule,
+    FormsModule
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'

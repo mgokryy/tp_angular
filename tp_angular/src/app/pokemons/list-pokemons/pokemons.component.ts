@@ -17,6 +17,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'list-pokemons',
   imports: [
     CommonModule,
+    FormsModule,
     DatePipe,
     BorderCardDirective,
     PokemonTypeColor,
@@ -25,14 +26,15 @@ import { FormsModule } from '@angular/forms';
     RouterModule,
     RarityColorDirective,
     SpinnerComponent,
-    FormsModule
   ],
   templateUrl: './pokemons.component.html',
 })
 export class PokemonsComponentTs implements OnInit {
-  
+
   pokemons: Pokemon[] = [];
   selectedRarity: string = 'all';
+  selectedType: string = 'all';
+  types: string[] = [];
 
   constructor(
     private router: Router,
@@ -43,6 +45,8 @@ export class PokemonsComponentTs implements OnInit {
     this.pokemonService.getPokemons().subscribe(pokemons => {
       this.pokemons = pokemons;
     });
+
+    this.types = this.pokemonService.getPokemonTypes();
   }
 
   selectPokemon(pokemon: Pokemon) {
@@ -50,9 +54,16 @@ export class PokemonsComponentTs implements OnInit {
     this.router.navigate(link);
   }
 
-  /** 🔥 Méthode de filtrage */
-  get filteredPokemons() {
-    if (this.selectedRarity === 'all') return this.pokemons;
-    return this.pokemons.filter(p => p.rarity === this.selectedRarity);
+  get filteredPokemons(): Pokemon[] {
+    return this.pokemons
+      .filter(p =>
+        this.selectedRarity === 'all' ||
+        p.rarity?.trim() === this.selectedRarity.trim()
+      )
+      .filter(p =>
+        this.selectedType === 'all' ||
+        p.types.includes(this.selectedType)
+      );
   }
+
 }

@@ -4,17 +4,21 @@
 
   <search-pokemon></search-pokemon>
 
-  <!-- ⭐ Filtrage par rareté -->
-  <div class="center" style="margin-bottom: 20px;">
-    <label>Filtrer par rareté :</label>
-    <select [(ngModel)]="selectedRarity" (change)="0">
-      <option value="all">Toutes</option>
-      <option value="*">*</option>
-      <option value="**">**</option>
-      <option value="***">***</option>
-      <option value="****">****</option>
-    </select>
-  </div>
+  
+  <select class="browser-default" [(ngModel)]="selectedRarity">
+  <option value="all">Toutes</option>
+  <option value="*">*</option>
+  <option value="**">**</option>
+  <option value="***">***</option>
+  <option value="****">****</option>
+</select>
+
+<select class="browser-default" [(ngModel)]="selectedType">
+  <option value="all">Tous les types</option>
+  <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+</select>
+
+
 
   <app-spinner *ngIf="pokemonService.loading"></app-spinner>
 
@@ -34,7 +38,7 @@
         <div class="card-stacked">
           <div class="card-content">
             <p>{{ pokemon.name }}</p>
-            <p><small>{{ pokemon.created | date:"dd/MM/yy" }}</small></p>
+            <p><small>{{ pokemon.created | date: "dd/MM/yy" }}</small></p>
 
             <span *ngFor="let type of pokemon.types"
                   class="{{ type | pokemonTypeColor }}">

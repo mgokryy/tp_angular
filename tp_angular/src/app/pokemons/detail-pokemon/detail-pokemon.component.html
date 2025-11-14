@@ -1,7 +1,5 @@
-<!-- ⭐ SPINNER AFFICHÉ SI LE POKÉMON EST EN CHARGEMENT -->
 <app-spinner *ngIf="pokemonsService.loading"></app-spinner>
 
-<!-- ⭐ LE CONTENU NE S'AFFICHE QUE SI loading = false -->
 <div *ngIf="!pokemonsService.loading && pokemon" class="row">
   <div class="col s12 m8 offset-m2">
     <h2 class="center header">{{ pokemon.name }}</h2>

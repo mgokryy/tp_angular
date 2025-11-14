@@ -8,8 +8,6 @@ import { PokemonTypeColor } from '../pipes/pokemon-type-color.pipe';
 import { SpinnerComponent } from '../spinner/spinner.component';
 
 
-
-
 @Component({
   standalone: true,
   selector: 'form-add-pokemon',
@@ -31,7 +29,6 @@ export class FormAddPokemonComponent implements OnInit {
   ngOnInit(): void {
     this.types = this.pokemonsService.getPokemonTypes();
 
-    // Si aucune rareté définie, on met une par défaut
     if (!this.pokemon.rarity) {
       this.pokemon.rarity = '*';
     }
@@ -51,7 +48,6 @@ export class FormAddPokemonComponent implements OnInit {
     }
   }
 
-  // 🎯 NOUVELLE VERSION — une seule rareté
   selectRarity(event: any, rarity: string) {
     if (event.target.checked) {
       this.pokemon.rarity = rarity;

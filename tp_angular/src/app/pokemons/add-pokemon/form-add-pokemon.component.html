@@ -1,7 +1,5 @@
-<!-- ⭐ SPINNER LORS DU SUBMIT -->
 <app-spinner *ngIf="pokemonsService.loading"></app-spinner>
 
-<!-- ⭐ LE FORMULAIRE S’AFFICHE UNIQUEMENT SI PAS DE LOADING -->
 <form *ngIf="!pokemonsService.loading"
       (ngSubmit)="onSubmit()"
       class="container">

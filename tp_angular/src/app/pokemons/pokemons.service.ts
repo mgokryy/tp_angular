@@ -6,19 +6,18 @@ import { catchError, Observable, of, tap, switchMap } from "rxjs";
 @Injectable({ providedIn: 'root' })
 export class PokemonsService {
 
-  // 🔥 SPINNER GLOBAL
   loading: boolean = false;
+  
 
   private pokemonsUrl = 'api/pokemons';
 
   constructor(private http: HttpClient) {}
 
-  // Gestion propre des erreurs HTTP
   private handleError<T>(operation = "operation", result?: T) {
     return (error: any): Observable<T> => {
       console.error(error);
       console.log(`${operation} failed: ${error.message}`);
-      this.loading = false; // ❗ On coupe le loader même en cas d'erreur
+      this.loading = false; 
       return of(result as T);
     };
   }
@@ -27,9 +26,6 @@ export class PokemonsService {
     console.info(log);
   }
 
-  // ===========================
-  //   GET ALL POKÉMONS
-  // ===========================
   getPokemons(): Observable<Pokemon[]> {
     this.loading = true;
 
@@ -42,9 +38,6 @@ export class PokemonsService {
     );
   }
 
-  // ===========================
-  //   GET ONE POKÉMON
-  // ===========================
   getPokemon(id: number): Observable<Pokemon> {
     this.loading = true;
 
@@ -58,9 +51,6 @@ export class PokemonsService {
     );
   }
 
-  // ===========================
-  //   UPDATE POKÉMON
-  // ===========================
   updatePokemon(pokemon: Pokemon): Observable<Pokemon> {
     this.loading = true;
 
@@ -77,9 +67,6 @@ export class PokemonsService {
     );
   }
 
-  // ===========================
-  //   DELETE POKÉMON
-  // ===========================
   deletePokemon(pokemon: Pokemon): Observable<Pokemon> {
     this.loading = true;
 
@@ -97,9 +84,6 @@ export class PokemonsService {
     );
   }
 
-  // ===========================
-  //   ADD POKÉMON
-  // ===========================
   addPokemon(pokemon: Pokemon): Observable<Pokemon> {
     this.loading = true;
 
@@ -120,16 +104,10 @@ export class PokemonsService {
     );
   }
 
-  // ===========================
-  //   TYPES
-  // ===========================
   getPokemonTypes(): string[] {
     return ['Plante', 'Feu', 'Eau', 'Insecte', 'Normal', 'Electrik', 'Poison', 'Fée', 'Vol'];
   }
 
-  // ===========================
-  //   SEARCH
-  // ===========================
   searchPokemons(term: string): Observable<Pokemon[]> {
     if (!term.trim()) {
       return of([]);

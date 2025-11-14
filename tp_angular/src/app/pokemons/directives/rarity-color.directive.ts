@@ -19,19 +19,19 @@ export class RarityColorDirective implements OnInit {
 
     switch (this.rarity) {
       case '*':
-        color = '#d4edda';   // vert très clair
+        color = '#d4edda';   
         break;
       case '**':
-        color = '#bee5eb';    // bleu très clair
+        color = '#bee5eb';    
         break;
       case '***':
-        color = '#ffeeba';    // jaune clair
+        color = '#ffeeba';    
         break;
       case '****':
-        color = '#f5c6cb';    // rouge clair
+        color = '#f5c6cb';   
         break;
       default:
-        color = '#f8f9fa';    // gris clair
+        color = '#f8f9fa';    
         break;
     }
 

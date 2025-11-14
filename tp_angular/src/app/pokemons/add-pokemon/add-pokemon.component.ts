@@ -14,5 +14,5 @@ import { FormAddPokemonComponent } from './form-add-pokemon.component';
   ]
 })
 export class AddPokemonComponent {
-  pokemon: Pokemon = new Pokemon();  // Nouveau Pokémon vide
+  pokemon: Pokemon = new Pokemon(); 
 }
